@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>LifeOS — Система дня и баланса</title>
 <style>
-:root{--bg:#f4f6f9;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--accent:#2563eb;--accent-soft:rgba(37,99,235,0.12);--danger:#ef4444;--success:#10b981;--shadow:0 4px 16px rgba(15,23,42,0.05);--nav-bg:rgba(255,255,255,0.9)}
-[data-theme="dark"]{--bg:#000000;--card:#12141a;--text:#f8fafc;--muted:#94a3b8;--border:#222632;--accent:#3b82f6;--accent-soft:rgba(59,130,246,0.18);--shadow:none;--nav-bg:rgba(18,20,26,0.92)}
+:root{--bg:#f4f6f9;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--accent:#2563eb;--accent-soft:rgba(37,99,235,0.12);--danger:#ef4444;--success:#10b981;--shadow:0 4px 16px rgba(15,23,42,0.05);--nav-bg:rgba(255,255,255,0.92)}
+[data-theme="dark"]{--bg:#000000;--card:#12141a;--text:#f8fafc;--muted:#94a3b8;--border:#222632;--accent:#3b82f6;--accent-soft:rgba(59,130,246,0.18);--shadow:none;--nav-bg:rgba(18,20,26,0.94)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.4;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .app{max-width:480px;margin:0 auto;padding:16px 16px 24px}
@@ -46,7 +46,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .habits-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .habits-row::-webkit-scrollbar{display:none}
 .habit-chip{flex:0 0 auto;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;min-width:155px}
-.habit-chip.done{border-color:var(--success);background:rgba(16,185,129,0.08)}
+.habit-chip.done{border-color:var(--success);background:rgba(16,185,129,0.1)}
 .chk-circle{width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;background:transparent}
 .habit-chip.done .chk-circle{background:var(--success);border-color:var(--success)}
 .h-chip-title{font-size:13px;font-weight:600;display:block}
@@ -55,16 +55,16 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .f-pill{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer}
 .f-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .task-card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:11px 12px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
-.task-card.done{opacity:0.62}
+.task-card.done{opacity:0.6}
 .task-card.done .t-title{text-decoration:line-through}
 .t-chk{width:22px;height:22px;border-radius:7px;border:2px solid var(--accent);background:transparent;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .task-card.done .t-chk{background:var(--accent)}
 .t-body{flex:1;min-width:0}
 .t-title{font-size:14px;font-weight:600;margin-bottom:4px;word-break:break-word}
 .t-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.badge-cat{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--cat-color) 16%,transparent);color:var(--cat-color)}
+.badge-cat{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--cat-color) 18%,transparent);color:var(--cat-color)}
 .badge-prio{font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--bg);color:var(--muted)}
-.prio-high{color:var(--danger);background:rgba(239,68,68,0.12)}
+.prio-high{color:var(--danger);background:rgba(239,68,68,0.14)}
 .t-acts{display:flex;gap:4px}
 .mini-btn{background:transparent;border:none;color:var(--muted);padding:6px;font-size:14px;cursor:pointer}
 .screen{display:none}
@@ -73,10 +73,10 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .hc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
 .hc-title{font-size:15px;font-weight:700;margin-bottom:4px}
 .hc-sub{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.streak-badge{background:rgba(245,158,11,0.14);color:#d97706;font-size:12px;font-weight:700;padding:4px 8px;border-radius:10px;white-space:nowrap}
+.streak-badge{background:rgba(245,158,11,0.16);color:#f59e0b;font-size:12px;font-weight:700;padding:4px 8px;border-radius:10px;white-space:nowrap}
 .rhythm-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:10px}
 .r-day{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted);cursor:pointer}
-.r-day.done{background:rgba(16,185,129,0.14);border-color:var(--success);color:var(--success);font-weight:700}
+.r-day.done{background:rgba(16,185,129,0.16);border-color:var(--success);color:var(--success);font-weight:700}
 .hc-foot{display:flex;justify-content:flex-end;gap:14px;border-top:1px solid var(--border);padding-top:8px}
 .txt-btn{background:none;border:none;font-size:12px;font-weight:600;color:var(--accent);cursor:pointer}
 .txt-btn.danger{color:var(--danger)}
@@ -88,7 +88,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .btn-primary{width:100%;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px}
 .seg-ctrl{display:inline-flex;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:2px}
 .seg-btn{background:transparent;border:none;color:var(--muted);padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
-.seg-btn.active{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.seg-btn.active{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,0.2)}
 .bar-chart{display:flex;align-items:flex-end;gap:4px;height:130px;padding-top:16px;margin-top:8px}
 .bar-col{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
 .bar-track{width:100%;height:100%;background:var(--bg);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}
@@ -104,13 +104,13 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .cat-add-form{display:flex;gap:8px;margin-top:10px}
 .color-inp{width:44px;height:40px;padding:2px;border-radius:10px;border:1px solid var(--border);background:var(--bg);cursor:pointer;flex-shrink:0}
 .btn-outline{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px;display:block;text-align:center}
-.fab{position:fixed;right:20px;bottom:calc(84px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:28px;box-shadow:0 8px 20px rgba(37,99,235,0.38);cursor:pointer;z-index:20;display:flex;align-items:center;justify-content:center}
+.fab{position:fixed;right:20px;bottom:calc(84px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:28px;box-shadow:0 8px 20px rgba(37,99,235,0.4);cursor:pointer;z-index:20;display:flex;align-items:center;justify-content:center}
 .nav-bar{position:fixed;bottom:0;left:0;right:0;background:var(--nav-bg);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:30}
 .nav-inner{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .nav-btn{background:none;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;padding:4px 0;cursor:pointer}
 .nav-btn.active{color:var(--accent)}
 .nav-ico{font-size:18px}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.65);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .modal-bg.open{display:flex}
 .sheet{background:var(--card);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto}
 .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
@@ -122,7 +122,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .days-pick input{display:none}
 .days-pick label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
 .empty{text-align:center;color:var(--muted);font-size:13px;padding:20px 10px}
-.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);background:#0f172a;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);background:#1e293b;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;border:1px solid var(--border)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
@@ -132,7 +132,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
     <div class="brand">Life<span>OS</span></div>
     <div class="hdr-actions">
       <button type="button" class="pill-btn" id="today-btn">Сегодня</button>
-      <button type="button" class="icon-btn" id="theme-btn" aria-label="Тема">🌙</button>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Тема">☀️</button>
     </div>
   </header>
 
@@ -164,9 +164,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
       <input type="text" class="focus-input" id="focus-inp" placeholder="Что сделает этот день успешным?">
     </div>
 
-    <div class="sec-head">
-      <span class="sec-title">Привычки на дату</span>
-    </div>
+    <div class="sec-head"><span class="sec-title">Привычки на дату</span></div>
     <div class="habits-row" id="today-habits"></div>
 
     <div class="sec-head">
@@ -183,79 +181,71 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 
   <section id="sc-habits" class="screen">
     <div class="sec-head" style="margin-top:0">
-      <span class="sec-title">Мои привычки и ритм</span>
-      <button type="button" class="pill-btn" id="new-habit-btn">+ Привычка</button>
+      <span class="sec-title">Трекер привычек</span>
+      <button type="button" class="pill-btn" id="btn-new-habit">+ Привычка</button>
     </div>
-    <div id="habits-full"></div>
+    <div id="habits-full-list"></div>
   </section>
 
-  <section id="sc-overview" class="screen">
+  <section id="sc-review" class="screen">
     <div class="card">
-      <div class="cal-head">
-        <span class="cal-title">Вечерний чек-ин <small id="ci-date" style="color:var(--muted);font-weight:500"></small></span>
-      </div>
-      <div class="mood-row">
+      <div style="font-weight:700;font-size:15px">Вечерний чек-ин</div>
+      <div style="font-size:12px;color:var(--muted)" id="checkin-date"></div>
+      <div class="mood-row" id="mood-row">
         <button type="button" class="mood-btn" data-m="1">😫</button>
         <button type="button" class="mood-btn" data-m="2">😕</button>
         <button type="button" class="mood-btn" data-m="3">😐</button>
         <button type="button" class="mood-btn" data-m="4">🙂</button>
         <button type="button" class="mood-btn" data-m="5">🔥</button>
       </div>
-      <textarea id="ci-note" rows="2" placeholder="Главный вывод, победа или затык дня..."></textarea>
-      <button type="button" class="btn-primary" id="save-ci-btn">Сохранить итоги дня</button>
+      <textarea id="checkin-note" rows="2" placeholder="Главный вывод, победа или мысль за день..."></textarea>
+      <button type="button" class="btn-primary" id="save-checkin">Сохранить чек-ин</button>
     </div>
 
     <div class="card">
-      <div class="cal-head">
-        <span class="cal-title">Динамика продуктивности</span>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-weight:700;font-size:15px">Продуктивность</span>
         <div class="seg-ctrl">
-          <button type="button" class="seg-btn active" data-cr="7">7 дн.</button>
-          <button type="button" class="seg-btn" data-cr="30">30 дн.</button>
+          <button type="button" class="seg-btn active" data-p="7">7 дн</button>
+          <button type="button" class="seg-btn" data-p="30">30 дн</button>
         </div>
       </div>
-      <div style="font-size:12px;color:var(--muted)" id="chart-avg">Средняя эффективность: 0%</div>
-      <div class="bar-chart" id="prod-chart"></div>
+      <div class="bar-chart" id="bar-chart"></div>
     </div>
 
     <div class="card">
-      <div class="cal-head">
-        <span class="cal-title">Баланс сфер жизни</span>
-      </div>
+      <div style="font-weight:700;font-size:15px;margin-bottom:10px">Баланс сфер жизни</div>
       <div id="balance-list"></div>
     </div>
   </section>
 
   <section id="sc-system" class="screen">
     <div class="card">
-      <div class="cal-head">
-        <span class="cal-title">🤖 Отчёт для ИИ-наставника</span>
-        <div class="seg-ctrl">
-          <button type="button" class="seg-btn active" data-rr="7">7 дн.</button>
-          <button type="button" class="seg-btn" data-rr="30">30 дн.</button>
-        </div>
+      <div style="font-weight:700;font-size:15px;margin-bottom:4px">🤖 Отчёт для ИИ-наставника</div>
+      <p style="font-size:12px;color:var(--muted)">Сформировать сводку по задачам, привычкам, энергии и сферам жизни для анализа в чате.</p>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button type="button" class="btn-outline" style="margin:0" id="copy-ai-7">Копировать за 7 дней</button>
+        <button type="button" class="btn-outline" style="margin:0" id="copy-ai-30">За 30 дней</button>
       </div>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:8px">Сформирует сводку по задачам, сериям привычек, перекосам сфер и энергии для вставки в чат с ИИ.</p>
-      <button type="button" class="btn-primary" id="copy-rep-btn">Скопировать отчёт</button>
-      <textarea id="rep-prev" rows="6" style="display:none;margin-top:10px;font-size:12px" readonly></textarea>
     </div>
 
     <div class="card">
-      <div class="cal-title" style="margin-bottom:8px">Сферы жизни (категории)</div>
-      <div id="cats-list"></div>
-      <form class="cat-add-form" id="add-cat-form">
-        <input type="color" class="color-inp" id="cat-color" value="#3b82f6">
-        <input type="text" class="inp" id="cat-name" placeholder="Новая сфера (напр. Финансы)">
-        <button type="submit" class="pill-btn" style="padding:0 14px">Добавить</button>
-      </form>
+      <div style="font-weight:700;font-size:15px;margin-bottom:6px">Сферы жизни</div>
+      <div id="cats-manage"></div>
+      <div class="cat-add-form">
+        <input type="text" class="inp" id="new-cat-name" placeholder="Новая сфера (напр. Финансы)">
+        <input type="color" class="color-inp" id="new-cat-color" value="#8b5cf6">
+        <button type="button" class="pill-btn" id="add-cat-btn" style="padding:0 14px">Добавить</button>
+      </div>
     </div>
 
     <div class="card">
-      <div class="cal-title" style="margin-bottom:4px">Резервное копирование</div>
-      <p style="font-size:12px;color:var(--muted)">Все данные хранятся локально на вашем устройстве.</p>
-      <button type="button" class="btn-outline" id="exp-btn">Скачать бэкап (JSON)</button>
+      <div style="font-weight:700;font-size:15px;margin-bottom:4px">Резервная копия данных</div>
+      <p style="font-size:12px;color:var(--muted)">Все данные хранятся локально на устройстве. Сохраняйте копию при переносе.</p>
+      <button type="button" class="btn-outline" id="export-btn">⬇️ Скачать JSON-копию</button>
       <label class="btn-outline" style="cursor:pointer">
-        Восстановить из файла (JSON)
-        <input type="file" id="imp-inp" accept=".json,application/json" style="display:none">
+        ⬆️ Восстановить из JSON
+        <input type="file" id="import-inp" accept=".json" style="display:none">
       </label>
     </div>
   </section>
@@ -263,348 +253,595 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 
 <nav class="nav-bar">
   <div class="nav-inner">
-    <button type="button" class="nav-btn active" data-tab="today"><span class="nav-ico">📅</span>Сегодня</button>
-    <button type="button" class="nav-btn" data-tab="habits"><span class="nav-ico">🔥</span>Привычки</button>
-    <button type="button" class="nav-btn" data-tab="overview"><span class="nav-ico">📊</span>Обзор</button>
-    <button type="button" class="nav-btn" data-tab="system"><span class="nav-ico">⚙️</span>Система</button>
+    <button type="button" class="nav-btn active" data-sc="today"><span class="nav-ico">📅</span>Сегодня</button>
+    <button type="button" class="nav-btn" data-sc="habits"><span class="nav-ico">🔥</span>Привычки</button>
+    <button type="button" class="nav-btn" data-sc="review"><span class="nav-ico">📊</span>Обзор</button>
+    <button type="button" class="nav-btn" data-sc="system"><span class="nav-ico">⚙️</span>Система</button>
   </div>
 </nav>
 
-<div class="modal-bg" id="m-task">
+<div class="modal-bg" id="task-modal">
   <div class="sheet">
     <div class="sheet-head">
-      <h3 id="mt-title">Новая задача</h3>
-      <button type="button" class="icon-btn" data-close="m-task">✕</button>
+      <h3 id="tm-title">Новая задача</h3>
+      <button type="button" class="icon-btn" data-close="task-modal">✕</button>
     </div>
-    <form id="f-task">
-      <input type="hidden" id="t-id">
-      <div class="fld"><label>Название</label><input type="text" class="inp" id="t-name" required placeholder="Например: Подготовить презентацию"></div>
-      <div class="fld"><label>Дата</label><input type="date" class="inp" id="t-date" required></div>
-      <div class="fld"><label>Сфера жизни</label><select id="t-cat"></select></div>
-      <div class="fld"><label>Приоритет</label>
-        <select id="t-prio">
-          <option value="high">Высокий</option>
-          <option value="medium" selected>Средний</option>
-          <option value="low">Низкий</option>
-        </select>
-      </div>
-      <button type="submit" class="btn-primary">Сохранить задачу</button>
-    </form>
+    <input type="hidden" id="t-id">
+    <div class="fld"><label>Название</label><input type="text" class="inp" id="t-name" placeholder="Что нужно сделать?"></div>
+    <div class="fld"><label>Сфера жизни</label><select id="t-cat"></select></div>
+    <div class="fld">
+      <label>Приоритет</label>
+      <select id="t-prio">
+        <option value="low">Низкий</option>
+        <option value="med" selected>Средний</option>
+        <option value="high">Высокий</option>
+      </select>
+    </div>
+    <div class="fld"><label>Дата</label><input type="date" class="inp" id="t-date"></div>
+    <button type="button" class="btn-primary" id="save-task-btn">Сохранить задачу</button>
   </div>
 </div>
 
-<div class="modal-bg" id="m-habit">
+<div class="modal-bg" id="habit-modal">
   <div class="sheet">
     <div class="sheet-head">
-      <h3 id="mh-title">Новая привычка</h3>
-      <button type="button" class="icon-btn" data-close="m-habit">✕</button>
+      <h3 id="hm-title">Новая привычка</h3>
+      <button type="button" class="icon-btn" data-close="habit-modal">✕</button>
     </div>
-    <form id="f-habit">
-      <input type="hidden" id="h-id">
-      <div class="fld"><label>Название привычки</label><input type="text" class="inp" id="h-name" required placeholder="Например: Зарядка 15 минут"></div>
-      <div class="fld"><label>Сфера жизни</label><select id="h-cat"></select></div>
-      <div class="fld"><label>Периодичность</label>
-        <select id="h-freq">
-          <option value="daily">Каждый день</option>
-          <option value="days">По дням недели</option>
-          <option value="weekly_count">Несколько раз в неделю</option>
-        </select>
+    <input type="hidden" id="h-id">
+    <div class="fld"><label>Название привычки</label><input type="text" class="inp" id="h-name" placeholder="Например: Зарядка 15 минут"></div>
+    <div class="fld"><label>Сфера жизни</label><select id="h-cat"></select></div>
+    <div class="fld">
+      <label>График</label>
+      <select id="h-freq">
+        <option value="daily">Каждый день</option>
+        <option value="days">По дням недели</option>
+        <option value="weekly">X раз в неделю</option>
+      </select>
+    </div>
+    <div class="fld" id="h-days-wrap" style="display:none">
+      <label>Выберите дни</label>
+      <div class="days-pick">
+        <label><input type="checkbox" value="1">Пн</label>
+        <label><input type="checkbox" value="2">Вт</label>
+        <label><input type="checkbox" value="3">Ср</label>
+        <label><input type="checkbox" value="4">Чт</label>
+        <label><input type="checkbox" value="5">Пт</label>
+        <label><input type="checkbox" value="6">Сб</label>
+        <label><input type="checkbox" value="0">Вс</label>
       </div>
-      <div class="fld" id="h-days-box" style="display:none">
-        <label>Выберите дни</label>
-        <div class="days-pick" id="h-days">
-          <label><input type="checkbox" value="1">Пн</label>
-          <label><input type="checkbox" value="2">Вт</label>
-          <label><input type="checkbox" value="3">Ср</label>
-          <label><input type="checkbox" value="4">Чт</label>
-          <label><input type="checkbox" value="5">Пт</label>
-          <label><input type="checkbox" value="6">Сб</label>
-          <label><input type="checkbox" value="0">Вс</label>
-        </div>
-      </div>
-      <div class="fld" id="h-cnt-box" style="display:none">
-        <label>Сколько раз в неделю (1–7)</label>
-        <input type="number" class="inp" id="h-cnt" min="1" max="7" value="3">
-      </div>
-      <button type="submit" class="btn-primary">Сохранить привычку</button>
-    </form>
+    </div>
+    <div class="fld" id="h-target-wrap" style="display:none">
+      <label>Сколько раз в неделю (1–7)</label>
+      <input type="number" class="inp" id="h-target" min="1" max="7" value="3">
+    </div>
+    <button type="button" class="btn-primary" id="save-habit-btn">Сохранить привычку</button>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-(()=>{
-const KEY='lifeos_v1';
+const KEY='lifeos_v2_data';
 const DEF_CATS=[
-  {id:'c_work',name:'Работа',color:'#3b82f6'},
-  {id:'c_health',name:'Здоровье',color:'#10b981'},
-  {id:'c_grow',name:'Развитие',color:'#8b5cf6'},
-  {id:'c_life',name:'Личное',color:'#f59e0b'}
+  {id:'c1',name:'Здоровье',color:'#10b981'},
+  {id:'c2',name:'Работа',color:'#3b82f6'},
+  {id:'c3',name:'Развитие',color:'#8b5cf6'},
+  {id:'c4',name:'Личное',color:'#f59e0b'}
 ];
-const DAYS=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
-const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-const $=id=>document.getElementById(id);
-const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const parseD=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const addD=(s,n)=>{const d=parseD(s);d.setDate(d.getDate()+n);return iso(d)};
-const todayStr=()=>iso(new Date());
-const uid=p=>`${p}_${Date.now().toString(36)}${Math.random().toString(36).slice(2,5)}`;
-const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PRIO_LBL={low:'Низкий',med:'Средний',high:'Высокий'};
+const DAYS_SHORT=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+const MOODS=['','😫','😕','😐','🙂','🔥'];
 
-let st=load(),selDate=todayStr(),flt='all',cRange=7,rRange=7;
-
-function load(){
-  try{
-    const r=JSON.parse(localStorage.getItem(KEY)||'null');
-    if(r)return{theme:r.theme||'light',categories:r.categories?.length?r.categories:[...DEF_CATS],tasks:r.tasks||[],habits:r.habits||[],checkins:r.checkins||{},focuses:r.focuses||{}};
-  }catch(e){}
-  return{theme:'light',categories:[...DEF_CATS],tasks:[],habits:[],checkins:{},focuses:{}};
+function iso(d){
+  const z=new Date(d.getTime()-d.getTimezoneOffset()*60000);
+  return z.toISOString().slice(0,10);
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){toast('Ошибка сохранения')}}
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2300)}
-function getCat(id){return st.categories.find(c=>c.id===id)||{id:'none',name:'Без сферы',color:'#94a3b8'}}
+function addDays(str,n){
+  const d=new Date(str+'T12:00:00');
+  d.setDate(d.getDate()+n);
+  return iso(d);
+}
+function fmtDate(str){
+  const d=new Date(str+'T12:00:00');
+  return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'short'});
+}
+function esc(s){
+  return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
 
-function monOf(s){const d=parseD(s),w=d.getDay();d.setDate(d.getDate()+(w===0?-6:1-w));return iso(d)}
-function isSched(h,d){
-  if(h.createdAt&&d<h.createdAt)return false;
-  if(h.freqType==='days')return(h.days||[]).includes(parseD(d).getDay());
+let state={
+  theme:'dark',
+  cats:DEF_CATS,
+  tasks:[],
+  habits:[],
+  focus:{},
+  checkins:{}
+};
+try{
+  const raw=localStorage.getItem(KEY);
+  if(raw){
+    const p=JSON.parse(raw);
+    state={...state,...p};
+    if(!Array.isArray(state.cats)||!state.cats.length)state.cats=DEF_CATS;
+  }
+}catch(e){}
+
+let selDate=iso(new Date());
+let taskFilter='all';
+let chartDays=7;
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(state));
+}
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t=setTimeout(()=>el.classList.remove('show'),2200);
+}
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme',state.theme);
+  document.getElementById('theme-btn').textContent=state.theme==='dark'?'☀️':'🌙';
+}
+function getCat(id){
+  return state.cats.find(c=>c.id===id)||state.cats[0]||{id:'c0',name:'Общее',color:'#64748b'};
+}
+function isHabitDue(h,dStr){
+  if(h.freq==='days'){
+    const dow=new Date(dStr+'T12:00:00').getDay();
+    return Array.isArray(h.days)&&h.days.includes(dow);
+  }
   return true;
 }
 function calcStreak(h){
-  const logs=h.logs||{},td=todayStr();
-  if(h.freqType==='weekly_count'){
-    const tgt=Math.max(1,+h.weeklyCount||3);let sw=0,ws=monOf(td);
-    for(let k=0;k<100;k++){
-      let c=0;for(let i=0;i<7;i++)if(logs[addD(ws,i)])c++;
-      if(c>=tgt){sw++;ws=addD(ws,-7)}else if(ws===monOf(td)){ws=addD(ws,-7)}else break;
-    }
-    return sw;
-  }
-  let s=0,cur=td;
+  let s=0,cur=iso(new Date());
   for(let i=0;i<365;i++){
-    if(!isSched(h,cur)){cur=addD(cur,-1);continue}
-    if(logs[cur]){s++;cur=addD(cur,-1)}else if(cur===td){cur=addD(cur,-1)}else break;
+    const d=addDays(cur,-i);
+    if(h.logs&&h.logs[d]){s++;continue;}
+    if(i===0)continue;
+    if(h.freq==='days'&&!isHabitDue(h,d))continue;
+    if(h.freq==='weekly')continue;
+    break;
   }
   return s;
 }
-function dayStats(d){
-  const ts=st.tasks.filter(t=>t.date===d),dt=ts.filter(t=>t.done).length;
-  const hs=st.habits.filter(h=>isSched(h,d)),dh=hs.filter(h=>h.logs?.[d]).length;
-  const tot=ts.length+hs.length,cmp=dt+dh;
-  return{tot,cmp,dt,tt:ts.length,dh,th:hs.length,pct:tot?Math.round(cmp/tot*100):0};
+function dayStats(dStr){
+  const ts=state.tasks.filter(t=>t.date===dStr);
+  const hs=state.habits.filter(h=>isHabitDue(h,dStr));
+  const tot=ts.length+hs.length;
+  const done=ts.filter(t=>t.done).length+hs.filter(h=>h.logs&&h.logs[dStr]).length;
+  return{tot,done,pct:tot?Math.round(done/tot*100):0};
 }
 
-function render(){
-  document.documentElement.setAttribute('data-theme',st.theme);
-  $('theme-btn').textContent=st.theme==='dark'?'☀️':'🌙';
-
-  const so=parseD(selDate),lbl=`${so.getDate()} ${MON[so.getMonth()]}`;
-  $('date-label').textContent=selDate===todayStr()?`Сегодня, ${lbl}`:`${DAYS[so.getDay()]}, ${lbl}`;
-  const strip=$('cal-strip');strip.innerHTML='';
-  for(let o=-3;o<=3;o++){
-    const ds=addD(selDate,o),doObj=parseD(ds),dsSt=dayStats(ds);
-    const b=document.createElement('button');b.type='button';
-    b.className=`day-pill${ds===selDate?' active':''}${ds===todayStr()?' today':''}`;
-    b.innerHTML=`<span class="day-name">${DAYS[doObj.getDay()]}</span><span class="day-num">${doObj.getDate()}</span><span class="day-dot${dsSt.tot>0&&dsSt.cmp===dsSt.tot?' full':dsSt.cmp>0?' partial':''}"></span>`;
-    b.onclick=()=>{selDate=ds;render()};
-    strip.appendChild(b);
-  }
-
-  const pSt=dayStats(selDate),circ=2*Math.PI*26;
-  $('ring-pct').textContent=`${pSt.pct}%`;
-  $('ring-fg').style.strokeDasharray=`${circ} ${circ}`;
-  $('ring-fg').style.strokeDashoffset=circ-(pSt.pct/100)*circ;
-  $('prog-sub').textContent=pSt.tot?`Выполнено ${pSt.cmp} из ${pSt.tot} (задачи ${pSt.dt}/${pSt.tt}, привычки ${pSt.dh}/${pSt.th})`:'Нет запланированных задач и привычек';
-  $('focus-inp').value=st.focuses[selDate]||'';
-
-  const thBox=$('today-habits'),schedH=st.habits.filter(h=>isSched(h,selDate));
-  if(!schedH.length)thBox.innerHTML='<div class="empty" style="padding:8px">На эту дату привычек нет</div>';
-  else{
-    thBox.innerHTML='';
-    schedH.forEach(h=>{
-      const done=!!h.logs?.[selDate],el=document.createElement('div');
-      el.className=`habit-chip${done?' done':''}`;
-      el.innerHTML=`<div class="chk-circle">${done?'✓':''}</div><div><span class="h-chip-title">${esc(h.title)}</span><span class="h-chip-streak">🔥 ${calcStreak(h)} ${h.freqType==='weekly_count'?'нед.':'дн.'}</span></div>`;
-      el.onclick=()=>{h.logs=h.logs||{};done?delete h.logs[selDate]:h.logs[selDate]=true;save();render()};
-      thBox.appendChild(el);
-    });
-  }
-
-  let ts=st.tasks.filter(t=>t.date===selDate);
-  if(flt==='active')ts=ts.filter(t=>!t.done);
-  if(flt==='done')ts=ts.filter(t=>t.done);
-  const po={high:1,medium:2,low:3},pl={high:'Высокий',medium:'Средний',low:'Низкий'};
-  ts.sort((a,b)=>a.done!==b.done?(a.done?1:-1):(po[a.priority]||2)-(po[b.priority]||2));
-  const tBox=$('tasks-list');
-  if(!ts.length)tBox.innerHTML='<div class="empty">Задач пока нет. Нажмите «+», чтобы добавить.</div>';
-  else{
-    tBox.innerHTML='';
-    ts.forEach(t=>{
-      const c=getCat(t.categoryId),el=document.createElement('div');
-      el.className=`task-card${t.done?' done':''}`;
-      el.innerHTML=`<button type="button" class="t-chk">${t.done?'✓':''}</button><div class="t-body"><div class="t-title">${esc(t.title)}</div><div class="t-meta"><span class="badge-cat" style="--cat-color:${c.color}">${esc(c.name)}</span><span class="badge-prio prio-${t.priority||'medium'}">${pl[t.priority||'medium']}</span></div></div><div class="t-acts"><button type="button" class="mini-btn ed">✎</button><button type="button" class="mini-btn dl">✕</button></div>`;
-      el.querySelector('.t-chk').onclick=()=>{t.done=!t.done;save();render()};
-      el.querySelector('.ed').onclick=()=>openTask(t);
-      el.querySelector('.dl').onclick=()=>{st.tasks=st.tasks.filter(x=>x.id!==t.id);save();render();toast('Удалено')};
-      tBox.appendChild(el);
-    });
-  }
-
-  const hfBox=$('habits-full');
-  if(!st.habits.length)hfBox.innerHTML='<div class="empty">Создайте первую регулярную привычку</div>';
-  else{
-    const td=todayStr(),l7=[];for(let i=6;i>=0;i--)l7.push(addD(td,-i));
-    hfBox.innerHTML='';
-    st.habits.forEach(h=>{
-      const c=getCat(h.categoryId),el=document.createElement('div');el.className='habit-card';
-      let fl='Каждый день';
-      if(h.freqType==='days')fl=(h.days||[]).map(x=>DAYS[x]).join(', ')||'По дням';
-      if(h.freqType==='weekly_count')fl=`${h.weeklyCount||3} р/нед`;
-      const g=l7.map(d=>{const doO=parseD(d),dn=!!h.logs?.[d];return`<button type="button" class="r-day${dn?' done':''}" data-d="${d}"><span>${DAYS[doO.getDay()]}</span><b>${dn?'✓':doO.getDate()}</b></button>`}).join('');
-      el.innerHTML=`<div class="hc-top"><div><div class="hc-title">${esc(h.title)}</div><div class="hc-sub"><span class="badge-cat" style="--cat-color:${c.color}">${esc(c.name)}</span><span>• ${fl}</span></div></div><div class="streak-badge">🔥 ${calcStreak(h)} ${h.freqType==='weekly_count'?'нед.':'дн.'}</div></div><div class="rhythm-grid">${g}</div><div class="hc-foot"><button type="button" class="txt-btn ed">Изменить</button><button type="button" class="txt-btn danger dl">Удалить</button></div>`;
-      el.querySelectorAll('.r-day').forEach(b=>b.onclick=()=>{const d=b.dataset.d;h.logs=h.logs||{};h.logs[d]?delete h.logs[d]:h.logs[d]=true;save();render()});
-      el.querySelector('.ed').onclick=()=>openHabit(h);
-      el.querySelector('.dl').onclick=()=>{st.habits=st.habits.filter(x=>x.id!==h.id);save();render();toast('Привычка удалена')};
-      hfBox.appendChild(el);
-    });
-  }
-
-  const ci=st.checkins[selDate]||{mood:0,note:''};
-  $('ci-date').textContent=selDate===todayStr()?'(сегодня)':`(${selDate})`;
-  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.toggle('active',+b.dataset.m===ci.mood));
-  if(document.activeElement!==$('ci-note'))$('ci-note').value=ci.note||'';
-
-  const td=todayStr(),ch=$('prod-chart');let sum=0,act=0,cols=[];
-  for(let i=cRange-1;i>=0;i--){
-    const d=addD(td,-i),s=dayStats(d),doO=parseD(d);
-    if(s.tot>0){sum+=s.pct;act++}
-    const lb=cRange===7?DAYS[doO.getDay()]:(doO.getDate()%5===0||doO.getDate()===1?doO.getDate():'');
-    cols.push(`<div class="bar-col"><div class="bar-track"><div class="bar-fill" style="height:${Math.max(4,s.pct)}%"></div></div><span class="bar-lbl">${lb}</span></div>`);
-  }
-  $('chart-avg').textContent=`Средняя эффективность: ${act?Math.round(sum/act):0}%`;
-  ch.innerHTML=cols.join('');
-
-  const stD=addD(td,-(cRange-1)),cnts={};st.categories.forEach(c=>cnts[c.id]=0);
-  st.tasks.forEach(t=>{if(t.done&&t.date>=stD&&t.date<=td&&cnts[t.categoryId]!==undefined)cnts[t.categoryId]++});
-  st.habits.forEach(h=>{if(h.logs&&cnts[h.categoryId]!==undefined)for(let i=0;i<cRange;i++)if(h.logs[addD(td,-i)])cnts[h.categoryId]++});
-  const totA=Object.values(cnts).reduce((a,b)=>a+b,0),bBox=$('balance-list');
-  bBox.innerHTML=totA?st.categories.map(c=>{const v=cnts[c.id]||0,p=Math.round(v/totA*100);return`<div class="bal-row"><div class="bal-head"><span><i class="bal-dot" style="background:${c.color}"></i>${esc(c.name)}</span><span>${v} (${p}%)</span></div><div class="bal-track"><div class="bal-fill" style="width:${p}%;background:${c.color}"></div></div></div>`}).join(''):'<div class="empty" style="padding:8px">Выполните задачи или привычки для расчёта баланса</div>';
-
-  $('cats-list').innerHTML=st.categories.map(c=>`<div class="cat-row"><span><i class="bal-dot" style="background:${c.color}"></i>${esc(c.name)}</span>${st.categories.length>1?`<button type="button" class="mini-btn del-c" data-id="${c.id}">✕</button>`:''}</div>`).join('');
-  $('cats-list').querySelectorAll('.del-c').forEach(b=>b.onclick=()=>{st.categories=st.categories.filter(x=>x.id!==b.dataset.id);save();render();toast('Сфера удалена')});
+function renderAll(){
+  renderCal();
+  renderProgress();
+  renderFocus();
+  renderTodayHabits();
+  renderTasks();
+  renderHabitsTab();
+  renderReview();
+  renderSystem();
 }
 
-function fillCats(){
-  const opt=st.categories.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
-  $('t-cat').innerHTML=opt;$('h-cat').innerHTML=opt;
-}
-function openTask(t=null){
-  fillCats();$('f-task').reset();
-  $('t-id').value=t?t.id:'';$('t-name').value=t?t.title:'';$('t-date').value=t?t.date:selDate;
-  $('t-cat').value=t?t.categoryId:(st.categories[0]?.id||'');$('t-prio').value=t?(t.priority||'medium'):'medium';
-  $('mt-title').textContent=t?'Редактировать задачу':'Новая задача';
-  $('m-task').classList.add('open');
-}
-function openHabit(h=null){
-  fillCats();$('f-habit').reset();
-  $('h-id').value=h?h.id:'';$('h-name').value=h?h.title:'';$('h-cat').value=h?h.categoryId:(st.categories[0]?.id||'');
-  const ft=h?(h.freqType||'daily'):'daily';$('h-freq').value=ft;$('h-cnt').value=h?(h.weeklyCount||3):3;
-  const ds=h?.days||[1,2,3,4,5];$('h-days').querySelectorAll('input').forEach(cb=>cb.checked=ds.includes(+cb.value));
-  $('h-days-box').style.display=ft==='days'?'block':'none';$('h-cnt-box').style.display=ft==='weekly_count'?'block':'none';
-  $('mh-title').textContent=h?'Редактировать привычку':'Новая привычка';
-  $('m-habit').classList.add('open');
+function renderCal(){
+  const today=iso(new Date());
+  document.getElementById('date-label').textContent=selDate===today?'Сегодня, '+fmtDate(selDate):fmtDate(selDate);
+  const strip=document.getElementById('cal-strip');
+  strip.innerHTML='';
+  for(let i=-3;i<=3;i++){
+    const d=addDays(selDate,i);
+    const dt=new Date(d+'T12:00:00');
+    const st=dayStats(d);
+    const dotCls=st.tot===0?'':(st.done===st.tot?'full':(st.done>0?'partial':''));
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='day-pill'+(d===today?' today':'')+(d===selDate?' active':'');
+    btn.innerHTML=`<span class="day-name">${DAYS_SHORT[dt.getDay()]}</span><span class="day-num">${dt.getDate()}</span><span class="day-dot ${dotCls}"></span>`;
+    btn.onclick=()=>{selDate=d;renderAll();};
+    strip.appendChild(btn);
+  }
 }
 
-function buildReport(days){
-  const td=todayStr(),sd=addD(td,-(days-1));let tt=0,dt=0,und=[],cs={};
-  st.categories.forEach(c=>cs[c.name]=0);
-  st.tasks.forEach(t=>{if(t.date>=sd&&t.date<=td){tt++;if(t.done){dt++;cs[getCat(t.categoryId).name]=(cs[getCat(t.categoryId).name]||0)+1}else und.push(`- [${t.date}] ${t.title}`)}});
-  const hl=st.habits.map(h=>{
-    let sc=0,dn=0;for(let i=0;i<days;i++){const d=addD(td,-i);if(isSched(h,d))sc++;if(h.logs?.[d]){dn++;cs[getCat(h.categoryId).name]=(cs[getCat(h.categoryId).name]||0)+1}}
-    if(h.freqType==='weekly_count')sc=(h.weeklyCount||3)*Math.max(1,Math.round(days/7));
-    return`- ${h.title}: ${dn}/${sc} (${sc?Math.min(100,Math.round(dn/sc*100)):0}%), серия: ${calcStreak(h)}`;
+function renderProgress(){
+  const st=dayStats(selDate);
+  const circ=2*Math.PI*26;
+  const fg=document.getElementById('ring-fg');
+  fg.style.strokeDasharray=circ;
+  fg.style.strokeDashoffset=circ-(st.pct/100)*circ;
+  document.getElementById('ring-pct').textContent=st.pct+'%';
+  document.getElementById('prog-sub').textContent=st.tot?`Выполнено ${st.done} из ${st.tot}`:'Нет запланированных дел';
+}
+
+function renderFocus(){
+  const inp=document.getElementById('focus-inp');
+  inp.value=state.focus[selDate]||'';
+}
+
+function renderTodayHabits(){
+  const row=document.getElementById('today-habits');
+  const due=state.habits.filter(h=>isHabitDue(h,selDate));
+  if(!due.length){
+    row.innerHTML='<div style="font-size:12px;color:var(--muted);padding:4px 2px">На эту дату привычек нет</div>';
+    return;
+  }
+  row.innerHTML=due.map(h=>{
+    const ok=!!(h.logs&&h.logs[selDate]);
+    return `<div class="habit-chip ${ok?'done':''}" data-hid="${h.id}">
+      <div class="chk-circle">${ok?'✓':''}</div>
+      <div>
+        <span class="h-chip-title">${esc(h.title)}</span>
+        <span class="h-chip-streak">🔥 Серия: ${calcStreak(h)}</span>
+      </div>
+    </div>`;
+  }).join('');
+  row.querySelectorAll('.habit-chip').forEach(el=>{
+    el.onclick=()=>{
+      const h=state.habits.find(x=>x.id===el.dataset.hid);
+      if(!h)return;
+      h.logs=h.logs||{};
+      h.logs[selDate]=!h.logs[selDate];
+      save();renderAll();
+    };
   });
-  let ms=[],ns=[];for(let i=0;i<days;i++){const d=addD(td,-i),c=st.checkins[d];if(c?.mood)ms.push(c.mood);if(c?.note)ns.push(`- [${d}] (${c.mood||'-'}/5): ${c.note}`)}
-  const avgM=ms.length?(ms.reduce((a,b)=>a+b,0)/ms.length).toFixed(1):'нет данных';
-  return`📊 ОТЧЁТ LIFEOS (${sd} — ${td}, ${days} дн.)
-
-1. ЗАДАЧИ: ${dt}/${tt} (${tt?Math.round(dt/tt*100):0}%)
-${und.length?'Не выполнено:
-'+und.slice(0,8).join('
-'):'Все задачи закрыты.'}
-
-2. ПРИВЫЧКИ:
-${hl.length?hl.join('
-'):'Нет привычек'}
-
-3. БАЛАНС СФЕР:
-${Object.entries(cs).map(([k,v])=>`- ${k}: ${v}`).join('
-')}
-
-4. ЭНЕРГИЯ: ${avgM}/5
-${ns.join('
-')}
-
-ЗАДАЧА ДЛЯ ИИ: Проанализируй дисциплину, баланс сфер и уровень энергии. Дай 3 конкретных совета на следующую неделю.`;
 }
 
-document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
-  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===`sc-${b.dataset.tab}`));
-  render();
+function renderTasks(){
+  const list=document.getElementById('tasks-list');
+  let ts=state.tasks.filter(t=>t.date===selDate);
+  if(taskFilter==='active')ts=ts.filter(t=>!t.done);
+  if(taskFilter==='done')ts=ts.filter(t=>t.done);
+  const order={high:0,med:1,low:2};
+  ts.sort((a,b)=>(a.done-b.done)||(order[a.prio]-order[b.prio]));
+  if(!ts.length){
+    list.innerHTML='<div class="empty">Задач нет. Нажмите «+» внизу, чтобы добавить.</div>';
+    return;
+  }
+  list.innerHTML=ts.map(t=>{
+    const c=getCat(t.catId);
+    return `<div class="task-card ${t.done?'done':''}">
+      <button type="button" class="t-chk" data-act="tog" data-id="${t.id}">${t.done?'✓':''}</button>
+      <div class="t-body">
+        <div class="t-title">${esc(t.title)}</div>
+        <div class="t-meta">
+          <span class="badge-cat" style="--cat-color:${c.color}">${esc(c.name)}</span>
+          <span class="badge-prio ${t.prio==='high'?'prio-high':''}">${PRIO_LBL[t.prio]||'Средний'}</span>
+        </div>
+      </div>
+      <div class="t-acts">
+        <button type="button" class="mini-btn" data-act="edit" data-id="${t.id}">✎</button>
+        <button type="button" class="mini-btn" data-act="del" data-id="${t.id}">🗑</button>
+      </div>
+    </div>`;
+  }).join('');
+  list.querySelectorAll('[data-act]').forEach(btn=>{
+    btn.onclick=()=>{
+      const id=btn.dataset.id,act=btn.dataset.act;
+      const idx=state.tasks.findIndex(x=>x.id===id);
+      if(idx<0)return;
+      if(act==='tog'){state.tasks[idx].done=!state.tasks[idx].done;save();renderAll();}
+      if(act==='del'){state.tasks.splice(idx,1);save();renderAll();toast('Задача удалена');}
+      if(act==='edit'){openTaskModal(state.tasks[idx]);}
+    };
+  });
+}
+
+function renderHabitsTab(){
+  const box=document.getElementById('habits-full-list');
+  if(!state.habits.length){
+    box.innerHTML='<div class="empty">Пока нет привычек. Нажмите «+ Привычка» выше.</div>';
+    return;
+  }
+  const today=iso(new Date());
+  const last7=Array.from({length:7},(_,i)=>addDays(today,i-6));
+  box.innerHTML=state.habits.map(h=>{
+    const c=getCat(h.catId);
+    let freqTxt='Каждый день';
+    if(h.freq==='days')freqTxt=(h.days||[]).map(d=>DAYS_SHORT[d]).join(', ')||'По дням';
+    if(h.freq==='weekly')freqTxt=`${h.target||3} раз в неделю`;
+    const grid=last7.map(d=>{
+      const ok=!!(h.logs&&h.logs[d]);
+      const dt=new Date(d+'T12:00:00');
+      return `<div class="r-day ${ok?'done':''}" data-hid="${h.id}" data-d="${d}">
+        <span>${DAYS_SHORT[dt.getDay()]}</span>
+        <span>${ok?'✓':dt.getDate()}</span>
+      </div>`;
+    }).join('');
+    return `<div class="habit-card">
+      <div class="hc-top">
+        <div>
+          <div class="hc-title">${esc(h.title)}</div>
+          <div class="hc-sub"><span class="badge-cat" style="--cat-color:${c.color}">${esc(c.name)}</span><span>${freqTxt}</span></div>
+        </div>
+        <span class="streak-badge">🔥 ${calcStreak(h)} дн</span>
+      </div>
+      <div class="rhythm-grid">${grid}</div>
+      <div class="hc-foot">
+        <button type="button" class="txt-btn" data-hact="edit" data-id="${h.id}">Изменить</button>
+        <button type="button" class="txt-btn danger" data-hact="del" data-id="${h.id}">Удалить</button>
+      </div>
+    </div>`;
+  }).join('');
+  box.querySelectorAll('.r-day').forEach(el=>{
+    el.onclick=()=>{
+      const h=state.habits.find(x=>x.id===el.dataset.hid);
+      if(!h)return;
+      h.logs=h.logs||{};
+      h.logs[el.dataset.d]=!h.logs[el.dataset.d];
+      save();renderAll();
+    };
+  });
+  box.querySelectorAll('[data-hact]').forEach(btn=>{
+    btn.onclick=()=>{
+      const idx=state.habits.findIndex(x=>x.id===btn.dataset.id);
+      if(idx<0)return;
+      if(btn.dataset.hact==='del'){state.habits.splice(idx,1);save();renderAll();toast('Привычка удалена');}
+      if(btn.dataset.hact==='edit'){openHabitModal(state.habits[idx]);}
+    };
+  });
+}
+
+function renderReview(){
+  document.getElementById('checkin-date').textContent=fmtDate(selDate);
+  const ci=state.checkins[selDate]||{mood:0,note:''};
+  document.querySelectorAll('.mood-btn').forEach(b=>{
+    b.classList.toggle('active',Number(b.dataset.m)===ci.mood);
+  });
+  document.getElementById('checkin-note').value=ci.note||'';
+
+  const chart=document.getElementById('bar-chart');
+  const today=iso(new Date());
+  chart.innerHTML='';
+  for(let i=chartDays-1;i>=0;i--){
+    const d=addDays(today,-i);
+    const st=dayStats(d);
+    const dt=new Date(d+'T12:00:00');
+    const lbl=chartDays===7?DAYS_SHORT[dt.getDay()]:(i%5===0?dt.getDate():'');
+    const col=document.createElement('div');
+    col.className='bar-col';
+    col.innerHTML=`<div class="bar-track"><div class="bar-fill" style="height:${st.pct}%"></div></div><span class="bar-lbl">${lbl}</span>`;
+    chart.appendChild(col);
+  }
+
+  const bal=document.getElementById('balance-list');
+  const counts=state.cats.map(c=>{
+    const tDone=state.tasks.filter(t=>t.catId===c.id&&t.done).length;
+    const hDone=state.habits.filter(h=>h.catId===c.id).reduce((acc,h)=>acc+Object.values(h.logs||{}).filter(Boolean).length,0);
+    return{...c,score:tDone+hDone};
+  });
+  const maxS=Math.max(1,...counts.map(x=>x.score));
+  bal.innerHTML=counts.map(c=>`<div class="bal-row">
+    <div class="bal-head"><span><i class="bal-dot" style="background:${c.color}"></i>${esc(c.name)}</span><span>${c.score} вып.</span></div>
+    <div class="bal-track"><div class="bal-fill" style="width:${Math.round(c.score/maxS*100)}%;background:${c.color}"></div></div>
+  </div>`).join('');
+}
+
+function renderSystem(){
+  const box=document.getElementById('cats-manage');
+  box.innerHTML=state.cats.map(c=>`<div class="cat-row">
+    <span><i class="bal-dot" style="background:${c.color}"></i>${esc(c.name)}</span>
+    ${state.cats.length>1?`<button type="button" class="txt-btn danger" data-delcat="${c.id}">Удалить</button>`:''}
+  </div>`).join('');
+  box.querySelectorAll('[data-delcat]').forEach(b=>{
+    b.onclick=()=>{
+      state.cats=state.cats.filter(c=>c.id!==b.dataset.delcat);
+      save();renderAll();toast('Сфера удалена');
+    };
+  });
+}
+
+function fillCatSelects(){
+  const opts=state.cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  document.getElementById('t-cat').innerHTML=opts;
+  document.getElementById('h-cat').innerHTML=opts;
+}
+
+function openTaskModal(t){
+  fillCatSelects();
+  document.getElementById('tm-title').textContent=t?'Редактировать задачу':'Новая задача';
+  document.getElementById('t-id').value=t?t.id:'';
+  document.getElementById('t-name').value=t?t.title:'';
+  document.getElementById('t-cat').value=t?t.catId:state.cats[0].id;
+  document.getElementById('t-prio').value=t?t.prio:'med';
+  document.getElementById('t-date').value=t?t.date:selDate;
+  document.getElementById('task-modal').classList.add('open');
+}
+
+function openHabitModal(h){
+  fillCatSelects();
+  document.getElementById('hm-title').textContent=h?'Редактировать привычку':'Новая привычка';
+  document.getElementById('h-id').value=h?h.id:'';
+  document.getElementById('h-name').value=h?h.title:'';
+  document.getElementById('h-cat').value=h?h.catId:state.cats[0].id;
+  document.getElementById('h-freq').value=h?h.freq:'daily';
+  document.getElementById('h-target').value=h&&h.target?h.target:3;
+  document.querySelectorAll('#h-days-wrap input').forEach(cb=>{
+    cb.checked=!!(h&&Array.isArray(h.days)&&h.days.includes(Number(cb.value)));
+  });
+  toggleHabitFreqFields();
+  document.getElementById('habit-modal').classList.add('open');
+}
+
+function toggleHabitFreqFields(){
+  const v=document.getElementById('h-freq').value;
+  document.getElementById('h-days-wrap').style.display=v==='days'?'block':'none';
+  document.getElementById('h-target-wrap').style.display=v==='weekly'?'block':'none';
+}
+
+function copyAiReport(days){
+  const today=iso(new Date());
+  let tTot=0,tDone=0,hChecks=0,moods=[];
+  for(let i=0;i<days;i++){
+    const d=addDays(today,-i);
+    const ts=state.tasks.filter(t=>t.date===d);
+    tTot+=ts.length;tDone+=ts.filter(t=>t.done).length;
+    state.habits.forEach(h=>{if(h.logs&&h.logs[d])hChecks++;});
+    if(state.checkins[d]&&state.checkins[d].mood)moods.push(state.checkins[d].mood);
+  }
+  const avgMood=moods.length?(moods.reduce((a,b)=>a+b,0)/moods.length).toFixed(1):'нет оценок';
+  const hLines=state.habits.map(h=>`- ${h.title} (серия: ${calcStreak(h)} дн)`).join('
+')||'- нет привычек';
+  const txt=`Отчёт LifeOS за последние ${days} дн (по ${today}):
+• Задачи: выполнено ${tDone} из ${tTot}
+• Отметки привычек: ${hChecks}
+• Средняя энергия (1-5): ${avgMood}
+• Текущие привычки:
+${hLines}
+
+Проанализируй мой ритм, укажи на слабые места и дай 3 конкретных шага на следующую неделю.`;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>toast('Отчёт скопирован для ИИ!')).catch(()=>prompt('Скопируйте отчёт:',txt));
+  }else{
+    prompt('Скопируйте отчёт:',txt);
+  }
+}
+
+document.getElementById('theme-btn').onclick=()=>{
+  state.theme=state.theme==='dark'?'light':'dark';
+  applyTheme();save();
+};
+document.getElementById('today-btn').onclick=()=>{
+  selDate=iso(new Date());renderAll();
+};
+document.getElementById('focus-inp').oninput=(e)=>{
+  state.focus[selDate]=e.target.value;save();
+};
+document.querySelectorAll('.f-pill').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.f-pill').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    taskFilter=b.dataset.flt;
+    renderTasks();
+  };
 });
-$('theme-btn').onclick=()=>{st.theme=st.theme==='dark'?'light':'dark';save();render()};
-$('today-btn').onclick=()=>{selDate=todayStr();render()};
-$('focus-inp').onchange=e=>{st.focuses[selDate]=e.target.value.trim();save();toast('Фокус сохранён')};
-document.querySelectorAll('.f-pill').forEach(b=>b.onclick=()=>{document.querySelectorAll('.f-pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');flt=b.dataset.flt;render()});
-$('fab-task').onclick=()=>openTask();
-$('new-habit-btn').onclick=()=>openHabit();
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('open'));
-document.querySelectorAll('.modal-bg').forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove('open')});
+document.querySelectorAll('.nav-btn').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById('sc-'+b.dataset.sc).classList.add('active');
+  };
+});
+document.getElementById('fab-task').onclick=()=>openTaskModal(null);
+document.getElementById('btn-new-habit').onclick=()=>openHabitModal(null);
+document.getElementById('h-freq').onchange=toggleHabitFreqFields;
+document.querySelectorAll('[data-close]').forEach(b=>{
+  b.onclick=()=>document.getElementById(b.dataset.close).classList.remove('open');
+});
 
-$('f-task').onsubmit=e=>{
-  e.preventDefault();const id=$('t-id').value,title=$('t-name').value.trim(),date=$('t-date').value,categoryId=$('t-cat').value,priority=$('t-prio').value;
-  if(!title)return;
-  if(id){const t=st.tasks.find(x=>x.id===id);if(t)Object.assign(t,{title,date,categoryId,priority})}
-  else st.tasks.push({id:uid('t'),title,date,categoryId,priority,done:false});
-  save();$('m-task').classList.remove('open');render();toast('Задача сохранена');
-};
-$('h-freq').onchange=e=>{$('h-days-box').style.display=e.target.value==='days'?'block':'none';$('h-cnt-box').style.display=e.target.value==='weekly_count'?'block':'none'};
-$('f-habit').onsubmit=e=>{
-  e.preventDefault();const id=$('h-id').value,title=$('h-name').value.trim(),categoryId=$('h-cat').value,freqType=$('h-freq').value,weeklyCount=+$('h-cnt').value||3;
-  const days=[...$('h-days').querySelectorAll('input:checked')].map(c=>+c.value);
-  if(!title)return;
-  if(id){const h=st.habits.find(x=>x.id===id);if(h)Object.assign(h,{title,categoryId,freqType,days,weeklyCount})}
-  else st.habits.push({id:uid('h'),title,categoryId,freqType,days,weeklyCount,createdAt:todayStr(),logs:{}});
-  save();$('m-habit').classList.remove('open');render();toast('Привычка сохранена');
-};
-
-document.querySelectorAll('.mood-btn').forEach(b=>b.onclick=()=>{st.checkins[selDate]=st.checkins[selDate]||{};st.checkins[selDate].mood=+b.dataset.m;save();render()});
-$('save-ci-btn').onclick=()=>{st.checkins[selDate]=st.checkins[selDate]||{};st.checkins[selDate].note=$('ci-note').value.trim();save();toast('Итоги дня сохранены')};
-document.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-cr]').forEach(x=>x.classList.remove('active'));b.classList.add('active');cRange=+b.dataset.cr;render()});
-document.querySelectorAll('[data-rr]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-rr]').forEach(x=>x.classList.remove('active'));b.classList.add('active');rRange=+b.dataset.rr});
-
-$('copy-rep-btn').onclick=async()=>{
-  const txt=buildReport(rRange),p=$('rep-prev');p.value=txt;p.style.display='block';
-  try{await navigator.clipboard.writeText(txt);toast('Отчёт скопирован!')}catch(e){p.select();document.execCommand('copy');toast('Отчёт скопирован!')}
-};
-$('add-cat-form').onsubmit=e=>{
-  e.preventDefault();const n=$('cat-name').value.trim(),c=$('cat-color').value;if(!n)return;
-  st.categories.push({id:uid('c'),name:n,color:c});$('cat-name').value='';save();render();toast('Сфера добавлена');
-};
-$('exp-btn').onclick=()=>{
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:'application/json'}));
-  a.download=`lifeos-${todayStr()}.json`;a.click();toast('Бэкап скачан');
-};
-$('imp-inp').onchange=e=>{
-  const f=e.target.files?.[0];if(!f)return;const r=new FileReader();
-  r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(d&&typeof d==='object'){st=Object.assign(load(),d);save();render();toast('Данные восстановлены')}}catch(err){toast('Ошибка файла')}};
-  r.readAsText(f);e.target.value='';
+document.getElementById('save-task-btn').onclick=()=>{
+  const title=document.getElementById('t-name').value.trim();
+  if(!title){toast('Введите название задачи');return;}
+  const id=document.getElementById('t-id').value;
+  const obj={
+    id:id||'t_'+Date.now(),
+    title,
+    catId:document.getElementById('t-cat').value,
+    prio:document.getElementById('t-prio').value,
+    date:document.getElementById('t-date').value||selDate,
+    done:false
+  };
+  if(id){
+    const idx=state.tasks.findIndex(x=>x.id===id);
+    if(idx>-1){obj.done=state.tasks[idx].done;state.tasks[idx]=obj;}
+  }else{
+    state.tasks.push(obj);
+  }
+  save();
+  document.getElementById('task-modal').classList.remove('open');
+  renderAll();
+  toast('Задача сохранена');
 };
 
-render();
-})();
+document.getElementById('save-habit-btn').onclick=()=>{
+  const title=document.getElementById('h-name').value.trim();
+  if(!title){toast('Введите название привычки');return;}
+  const id=document.getElementById('h-id').value;
+  const days=[...document.querySelectorAll('#h-days-wrap input:checked')].map(cb=>Number(cb.value));
+  const obj={
+    id:id||'h_'+Date.now(),
+    title,
+    catId:document.getElementById('h-cat').value,
+    freq:document.getElementById('h-freq').value,
+    days,
+    target:Number(document.getElementById('h-target').value)||3,
+    logs:{}
+  };
+  if(id){
+    const idx=state.habits.findIndex(x=>x.id===id);
+    if(idx>-1){obj.logs=state.habits[idx].logs||{};state.habits[idx]=obj;}
+  }else{
+    state.habits.push(obj);
+  }
+  save();
+  document.getElementById('habit-modal').classList.remove('open');
+  renderAll();
+  toast('Привычка сохранена');
+};
+
+document.querySelectorAll('.mood-btn').forEach(b=>{
+  b.onclick=()=>{
+    state.checkins[selDate]=state.checkins[selDate]||{mood:0,note:''};
+    state.checkins[selDate].mood=Number(b.dataset.m);
+    save();renderReview();
+  };
+});
+document.getElementById('save-checkin').onclick=()=>{
+  state.checkins[selDate]=state.checkins[selDate]||{mood:0,note:''};
+  state.checkins[selDate].note=document.getElementById('checkin-note').value;
+  save();toast('Чек-ин сохранён');
+};
+document.querySelectorAll('.seg-btn').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.seg-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    chartDays=Number(b.dataset.p);
+    renderReview();
+  };
+});
+document.getElementById('copy-ai-7').onclick=()=>copyAiReport(7);
+document.getElementById('copy-ai-30').onclick=()=>copyAiReport(30);
+
+document.getElementById('add-cat-btn').onclick=()=>{
+  const name=document.getElementById('new-cat-name').value.trim();
+  if(!name){toast('Введите название сферы');return;}
+  state.cats.push({
+    id:'c_'+Date.now(),
+    name,
+    color:document.getElementById('new-cat-color').value
+  });
+  document.getElementById('new-cat-name').value='';
+  save();renderAll();toast('Сфера добавлена');
+};
+
+document.getElementById('export-btn').onclick=()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`lifeos-backup-${iso(new Date())}.json`;
+  a.click();
+};
+document.getElementById('import-inp').onchange=(e)=>{
+  const f=e.target.files[0];
+  if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const p=JSON.parse(r.result);
+      if(p&&Array.isArray(p.cats)){
+        state={...state,...p};
+        save();applyTheme();renderAll();
+        toast('Данные восстановлены');
+      }else toast('Неверный формат файла');
+    }catch(err){toast('Ошибка чтения JSON');}
+  };
+  r.readAsText(f);
+};
+
+applyTheme();
+renderAll();
 </script>
 </body>
 </html>
